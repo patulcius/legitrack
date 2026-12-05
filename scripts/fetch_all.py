@@ -2,23 +2,39 @@
 """Collecte globale : Sénat (tous les dossiers depuis oct. 2024 + ceux liés à l'AN), sénateurs, Cour des comptes.
 Usage : python3 fetch_all.py <dossier_senat> <dossier_ccomptes> <dossier_raw_AN>
 """
-import glob, json, os, re, sys, time, urllib.request
+import glob, json, os, re, sys, time, urllib.error, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from senat_common import read_csv, fr_date, norm_url, SINCE
 SEN, CC, RAW = sys.argv[1:4]
 for d in (f"{SEN}/dossiers", f"{SEN}/amdt", CC): os.makedirs(d, exist_ok=True)
 
+DOWN = {}  # hôtes injoignables pendant cette exécution (le Sénat bloque parfois les serveurs de GitHub)
+
+
 def get(url, dest, tries=3, force=False):
-    if not force and os.path.exists(dest) and os.path.getsize(dest) > 0: return True
+    """Télécharge url dans dest. En cas d'échec, la copie déjà en cache est gardée et réutilisée :
+    renvoie True si dest est utilisable (téléchargé maintenant ou plus tôt)."""
+    have = os.path.exists(dest) and os.path.getsize(dest) > 0
+    if not force and have: return True
+    host = url.split("/")[2]
+    if DOWN.get(host, 0) >= 3: return have  # inutile d'attendre : hôte injoignable, on garde le cache
     err = None
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept-Encoding": "identity"}), timeout=180) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept-Encoding": "identity", "User-Agent": "Legitrack (veille open data)"}), timeout=60) as r:
                 b = r.read()
-            open(dest, "wb").write(b); time.sleep(0.15); return True
+            open(dest, "wb").write(b); time.sleep(0.15); DOWN[host] = 0; return True
+        except urllib.error.HTTPError as e:
+            err = e; DOWN[host] = 0
+            if e.code in (403, 404, 410): break
+            time.sleep(2 * (i + 1))
         except Exception as e:
             err = e; time.sleep(2 * (i + 1))
-    print("échec", url, err, file=sys.stderr, flush=True); return False
+    else:
+        DOWN[host] = DOWN.get(host, 0) + 1
+        if DOWN[host] == 3: print(f"{host} injoignable : la suite de la collecte utilise les données en cache", file=sys.stderr, flush=True)
+    print("échec", url, err, "(copie en cache gardée)" if have else "", file=sys.stderr, flush=True); return have
+
 
 for f in ["dosleg/dossiers-legislatifs.csv", "dosleg/rapports.csv", "dosleg/ppl.csv", "questions/questions-depuis-un-an.csv"]:
     get(f"https://data.senat.fr/data/{f}", f"{SEN}/{os.path.basename(f)}", force=True)

@@ -63,7 +63,7 @@ def shard(key, n): return zlib.crc32(key.encode()) % n
 
 # ---------------------------------------------------------------- thématiques
 THEMES = [
-    ("securite", "Sécurité, police, gendarmerie", r"gendarm|polic(e|ier)|forces de l.ordre|sécurité intérieure|vidéoprotection|vidéosurveillance|narcotrafic|ordre public|terroris|renseignement|refus d.obtemp|sécurité privée|stupéfiants|délinquan|criminalité|sécurité des biens|légitime défense|\bSécurités\b|sécurité civile|pompiers|incendie et de secours"),
+    ("securite", "Sécurité, police, gendarmerie", r"gendarm|manifestations? du|maintien de l.ordre|violences urbaines|émeutes|préfet de police|polic(e|ier)|forces de l.ordre|sécurité intérieure|vidéoprotection|vidéosurveillance|narcotrafic|ordre public|terroris|renseignement|refus d.obtemp|sécurité privée|stupéfiants|délinquan|criminalité|sécurité des biens|légitime défense|\bSécurités\b|sécurité civile|pompiers|incendie et de secours"),
     ("justice", "Justice et droit", r"justice|pénal|peines?\b|détenu|prison|pénitentiaire|tribunal|magistrat|juridiction|procédure civile|code civil|droit civil|victimes?|avocat|notaire|greffe|casier|récidive"),
     ("defense", "Défense et anciens combattants", r"défense nationale|\barmées?\b|militaire|anciens combattants|programmation militaire|forces armées|OTAN|dissuasion|mémoire"),
     ("international", "Europe et affaires étrangères", r"accord entre|convention entre|traité|européen|Union européenne|international|coopération|diplomat|Ukraine|Israël|Palestin|Gaza|affaires étrangères|francophonie|aide au développement"),
@@ -441,6 +441,18 @@ for did, items in OUTAM.items():
 for fn, obj in groups.items(): dump(obj, f"{OUT}/amdt/{fn}.json")
 for fn, obj in tgroups.items(): dumpgz(obj, f"{OUT}/amtx/{fn}.json.gz")
 
+# ---------------------------------------------------------------- enquêtes des commissions permanentes (art. 5 ter) et missions flash
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import an_enquetes as ENQ
+CTL_TYPES = ("CNPE", "MISINFO", "MISINFOCOM", "MISINFOPRE", "DELEG", "OFFPAR")
+try:
+    enq_items, enq_reu = ENQ.scan(glob.glob(f"{RAW}/agenda/json/reunion/*.json"), load, organes,
+                                  {k for k, o in organes.items() if o.get("type") in CTL_TYPES}, "2024-07-18")
+except Exception as e:
+    print("enquêtes 5 ter et missions flash :", e); enq_items, enq_reu = {}, {}
+print("enquêtes 5 ter et missions flash :", sum(1 for m in enq_items.values() if m["ty"] == "CNPE"), "enquêtes,",
+      sum(1 for m in enq_items.values() if m["ty"] == "FLASH"), "missions flash")
+
 # ---------------------------------------------------------------- agenda
 events = []
 def ev(**e): events.append({k: v for k, v in e.items() if v not in (None, "", False)})
@@ -464,7 +476,8 @@ for f in glob.glob(f"{RAW}/agenda/json/reunion/*.json"):
     points = aslist((odj.get("pointsODJ") or {}).get("pointODJ"))
     lieu = (r.get("lieu") or {}).get("libelleLong")
     base = dict(ch="AN", org=organe, lieu=lieu, etat=etat if etat not in ("Confirmé", "Eventuel") else None, ty=o.get("type") if not seance else "SEANCE")
-    if o.get("type") in ("CNPE", "MISINFO", "MISINFOCOM", "MISINFOPRE", "DELEG", "OFFPAR"): base["mi"] = oref
+    if o.get("type") in CTL_TYPES: base["mi"] = oref
+    enq_mi = enq_reu.get(r.get("uid"))  # enquête (art. 5 ter) ou mission flash d'une commission permanente
     done = set()
     for p in points:
         for ref in aslist((p.get("dossiersLegislatifsRefs") or {}).get("dossierRef")):
@@ -484,11 +497,17 @@ for f in glob.glob(f"{RAW}/agenda/json/reunion/*.json"):
                t="Délai de dépôt des amendements en séance" if seance else f"Délai de dépôt des amendements en commission",
                ds=ref, th=dos["themes"], src="Convocation de la commission" if explicit else "Calculé (art. 86 et 99 du Règlement)",
                calc=not explicit, ch="AN", org=organe)
+    if enq_mi and not seance:
+        et = next((x for x in enq_items[enq_mi]["ev"] if x.get("uid") == r.get("uid")), None)
+        if et:
+            em = enq_items[enq_mi]
+            ev(d=start[:16], k=et["k"], t=et["t"], th=themes_of(em["t"] + " " + et["t"], organe), src="Agenda AN", **{**base, "mi": enq_mi})
+            continue
     if done or seance: continue
     blob = " ".join([resume, conv] + [p.get("objet") or "" for p in points])
     titre = cap(re.sub(r"^[\s\-–•]+", "", clean(resume or " · ".join(p.get("objet") or "" for p in points) or conv, 400))) or "Réunion"
     kind = "audition" if re.search(r"audition|table ronde|entendre", blob, re.I) else "reunion"
-    ev(d=start[:16], k=kind, t=titre, th=themes_of(blob, organe), src="Agenda AN", **base)
+    ev(d=start[:16], k=kind, t=titre, th=themes_of(blob, organe), src="Agenda AN", **({**base, "mi": enq_mi} if enq_mi else base))
 
 # Ordre du jour du Sénat
 MOISN = MOIS
@@ -839,10 +858,32 @@ for f in glob.glob(f"{RAW}/agenda/json/reunion/*.json"):
     titre = cap(re.sub(r"^[\s\-–•]+", "", clean(resume or " · ".join(p.get("objet") or "" for p in points) or conv, 500))) or "Réunion"
     e = {"d": start[:16], "k": "audition" if re.search(r"audition|table ronde|entendre", blob, re.I) else "reunion", "t": titre}
     if etat == "Annulé": e["x"] = 1
-    if r.get("compteRenduRef"): e["cr"] = f"{AN}/dyn/opendata/{r['compteRenduRef']}.html"
+    if r.get("compteRenduRef"): e["crref"] = r["compteRenduRef"]
     if r.get("captationVideo") == "true": e["v"] = 1
     if r.get("ouverturePresse") == "false": e["hc"] = 1
     mo["ev"].append(e)
+# Enquêtes des commissions permanentes (art. 5 ter) et missions flash
+for k, mo in enq_items.items():
+    ctl_org[k] = mo
+# Comptes rendus : l'open data donne la référence avant la mise en ligne, on vérifie qu'ils sont publiés
+CR_CACHE = os.path.join(os.path.dirname(os.path.abspath(SEN)), "an_comptes_rendus.json")
+_crs = [(e["d"][:10], e["crref"]) for mo in ctl_org.values() if mo["ch"] == "AN" for e in mo["ev"] if e.get("crref") and not e.get("x")]
+try:
+    publies, n_chk = ENQ.cr_publies(_crs, CR_CACHE)
+except Exception as ex:
+    print("comptes rendus :", ex); publies, n_chk = {r for d, r in _crs if d < (TODAY - dt.timedelta(days=30)).isoformat()}, 0
+print("comptes rendus AN :", len(publies), "publiés sur", len(_crs), "réunions,", n_chk, "vérifiés")
+for mo in ctl_org.values():
+    for e in mo["ev"]:
+        ref = e.pop("crref", None); e.pop("uid", None)
+        if ref and ref in publies: e["cr"] = ENQ.cr_url(ref)
+        if ref and mo["id"].startswith("AN-ENQ-") and not mo["rap"] and ref in publies and re.search(r"rapporteu", e["t"], re.I):
+            mo["rap"] = [{"n": n} for n in ENQ.rapporteurs_cr(ref, CR_CACHE)]
+for mo in ctl_org.values():
+    for x in mo["rap"]:
+        if not x.get("id"):
+            u = next((k for k, v in acteurs.items() if v == x["n"]), None)
+            if u: x["id"] = u
 # Dossiers et rapports rattachés (commissions d'enquête, missions avec dossier)
 for f in glob.glob(f"{RAW}/dossiers/json/dossierParlementaire/*.json"):
     raw = open(f, encoding="utf-8").read()
@@ -869,7 +910,7 @@ for uid, doc in documents.items():
     t = (doc.get("titres") or {}).get("titrePrincipal") or ""
     rinf.append((uid, (doc.get("notice") or {}).get("numNotice"), _toks(t), ((doc.get("cycleDeVie") or {}).get("chrono") or {}).get("dateDepot") or ""))
 for mo in ctl_org.values():
-    if mo["rp"] or mo["ty"] in ("DELEG", "OFFPAR"): continue
+    if mo["rp"] or mo["ty"] in ("DELEG", "OFFPAR", "FLASH"): continue
     mt = _toks(re.sub(r"^(mission|commission)[^:]*?\b(sur|relative à|consacrée à)\b", "", mo["t"], flags=re.I))
     if len(mt) < 2: continue
     best = max(((len(mt & tt) / len(mt), uid, t, dd) for uid, t, tt, dd in rinf if dd[:10] >= (mo["deb"] or "")), default=None)
@@ -997,6 +1038,8 @@ for mo in ctl_org.values():
     if mo["ty"] in ("DELEG", "OFFPAR"): mo["st"] = "Permanente"
     if mo["ty"] in ("DELEG", "OFFPAR") and not mo["ev"]: continue
     mo["th"] = themes_of(mo["t"], mo.get("par"))
+    if mo["id"].startswith(("AN-ENQ-", "AN-FL-")):  # intitulé d'abord, puis l'objet des auditions
+        mo["th"] = list(dict.fromkeys(themes_of(mo["t"], mo.get("par"), maxn=2) + themes_of(" ".join(e["t"] for e in mo["ev"][:12]), mo.get("par"), maxn=2)))[:3]
     for k in ("pres", "rap"):
         u = {}; [u.setdefault(x["n"], x) for x in mo[k]]; mo[k] = list(u.values())
     controle.append({k: v for k, v in mo.items() if v not in (None, [], "")})
