@@ -476,6 +476,40 @@ details.more .menu{top:calc(100% + 6px)}
 }
 .card .hd>a{white-space:nowrap}
 details.rapl,details.rapl summary{display:inline}details.rapl summary{cursor:pointer;list-style:none}details.rapl summary::-webkit-details-marker{display:none}details.rapl[open] summary u{display:none}details.rapl[open]{line-height:1.5}
+/* institutions */
+.imark{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:var(--ic,var(--an))}
+.imark.an{--ic:var(--an)}.imark.sn{--ic:var(--sn)}.imark.cc{--ic:var(--cc)}
+.imark.lg{width:46px;height:46px;border-radius:13px;font-size:15px}
+.nav a.inst{font-weight:600;color:var(--ink)}.nav a.inst[aria-current="page"] .imark{box-shadow:0 0 0 3px color-mix(in srgb,var(--ic) 25%,transparent)}
+.ihead{display:flex;align-items:center;gap:14px;margin:0 0 6px;padding:18px 20px;border-radius:var(--r);background:linear-gradient(120deg,var(--ihs),var(--panel) 75%);border:1px solid var(--line)}
+.ihead.an{--ihs:var(--an-soft)}.ihead.sn{--ihs:var(--sn-soft)}.ihead.cc{--ihs:var(--cc-soft)}
+.ihead h1{margin:2px 0 0;font-size:28px;line-height:1.15}.ihead .eyebrow{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}.ihead .linkbtn{font-size:13px}
+.isub{margin-bottom:18px}
+.insub>.ph{margin-bottom:12px}.insub>.ph .eyebrow,.insub>.ph p{display:none}.insub>.ph h1{font-size:20px}
+.insub .agbar:has([data-ech]),.insub .agbar:has([data-rsrc]){display:none}
+.kpis.ik{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis.ik .kpi{display:flex;flex-direction:column;min-width:0;color:inherit}.kpis.ik a.kpi:hover{border-color:var(--line2)}
+.kpis.ik .kpi>span:first-child{font-weight:600;color:var(--ink2)}
+.brief{margin:0 0 18px;gap:14px}.brief .bx{display:flex;flex-direction:column;gap:6px;padding:16px 18px;min-width:0;color:inherit}
+.brief .bx .lab{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.brief .bx b{font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.brief .bx.fut{border-color:color-mix(in srgb,var(--dl) 35%,var(--line))}
+a.bx:hover{border-color:var(--line2)}
+.cta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;margin:0 0 18px;background:linear-gradient(120deg,var(--acc-soft),var(--panel) 70%)}
+.cta .ic svg{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:1.8}.cta p{margin:4px 0 0;color:var(--ink2);font-size:13.5px}.cta .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pubg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px 0}
+.pubc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;min-width:0;color:inherit;box-shadow:none}.pubc:hover{border-color:var(--line2)}
+.pubc .lab{font-size:12px;font-weight:600;color:var(--cc)}.pubc .tt{font-weight:600;font-size:15px;line-height:1.35}.pubc .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.cblk{padding:10px 0 6px}.cblk+.cblk{border-top:1px dashed var(--line)}
+.cblk h3{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-size:13px}.cblk h3 .linkbtn{margin-left:auto;align-self:center}
+.cline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 8px;border-radius:10px;color:inherit}.cline:hover{background:var(--panel2)}
+.cline .ct{display:flex;flex-direction:column;gap:3px;min-width:0}.cline .tt{font-weight:600;font-size:14.5px;line-height:1.35}
+.cline .cm{font-size:13px;color:var(--ink2);min-width:0}.cline .cw{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;white-space:nowrap}
+.clamp1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.dlps{display:inline-flex;gap:6px;flex-wrap:wrap}
+details.more2>summary{cursor:pointer;list-style:none}details.more2>summary::-webkit-details-marker{display:none}details.more2:not([open])>summary{border-bottom:0}
+details.more2>summary .sub::after{content:" ▾"}details.more2[open]>summary .sub::after{content:" ▴"}
+.tabbar .imark{width:22px;height:22px;font-size:9.5px;border-radius:6px}.tabbar [aria-current="page"] .imark{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ic)}
+.sheet .imark{width:22px;height:22px;font-size:9.5px}
+@media (max-width:1100px){.kpis.ik{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.ihead{padding:14px 14px}.ihead h1{font-size:22px}.imark.lg{width:38px;height:38px;font-size:13px}.pubg{grid-template-columns:1fr}.cta{grid-template-columns:auto minmax(0,1fr)}.cta .acts{grid-column:1/-1}.kpis.ik .kpi b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -488,34 +522,30 @@ details.rapl,details.rapl summary{display:inline}details.rapl summary{cursor:poi
       <a href="#nouveautes" data-v="nouveautes"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Nouveautés<span class="cnt" id="cNv"></span></a>
       <a href="#monagenda" data-v="monagenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5l2 2 4-4"/></svg>Mon agenda<span class="cnt" id="cMa"></span></a>
       <a href="#suivis" data-v="suivis"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Mes suivis<span class="cnt" id="cSu"></span></a>
-      <div class="grp">Explorer</div>
-      <a href="#ensemble" data-v="ensemble"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Vue d'ensemble</a>
-      <a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agenda parlementaire</a>
-      <a href="#textes" data-v="textes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>Textes</a>
-      <a href="#controle" data-v="controle"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M8 10.5h5M10.5 8v5"/></svg>Contrôle</a>
-      <a href="#questions" data-v="questions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.6M12 16.8v.2"/></svg>Questions</a>
-      <a href="#elus" data-v="elus"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.4 4.5 4"/></svg>Élus</a>
+      <div class="grp">Institutions</div>
+      <a href="#an" data-v="an" class="inst"><span class="imark an" aria-hidden="true">AN</span>Assemblée nationale</a>
+      <a href="#senat" data-v="senat" class="inst"><span class="imark sn" aria-hidden="true">S</span>Sénat</a>
+      <a href="#cour" data-v="cour" class="inst"><span class="imark cc" aria-hidden="true">CC</span>Cour des comptes</a>
     </div>
     <div class="foot" id="foot"></div>
-    <div class="nav tools"><a href="#flux" data-v="flux">Flux RSS officiels</a><a href="#apropos" data-v="apropos">À propos et sources</a></div>
+    <div class="nav tools"><a href="#ensemble" data-v="ensemble">Vue d'ensemble</a><a href="#flux" data-v="flux">Flux RSS officiels</a><a href="#apropos" data-v="apropos">À propos et sources</a></div>
   </nav>
   <div class="main">
     <header class="top">
       <a class="mbrand" href="#accueil" aria-label="Legitrack, Mon fil"><span class="logo"><i></i></span><b>Legitrack</b></a>
       <button class="search" id="openPal" aria-label="Rechercher"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="st">Rechercher un texte, une mission, un élu, un rapport…</span><kbd>Ctrl K</kbd></button>
-      <div class="seg" id="chseg" role="group" aria-label="Chambre"><button data-ch="" aria-pressed="true">Tout</button><button data-ch="AN" aria-pressed="false">Assemblée</button><button data-ch="SN" aria-pressed="false">Sénat</button></div>
       <button class="btn" id="openTh"><span class="dot"></span><span id="thLabel">Toutes les thématiques</span></button>
-      <button class="iconbtn" id="openFilt" aria-label="Filtres : chambre et thématiques" title="Filtres"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><i class="fdot" id="fDot" hidden></i></button>
+      <button class="iconbtn" id="openFilt" aria-label="Thématiques" title="Thématiques"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><i class="fdot" id="fDot" hidden></i></button>
       <div class="menuwrap"><button class="iconbtn" id="accBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="accMenu" aria-label="Compte et réglages" title="Compte et réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button><div class="menu" id="accMenu" role="menu" hidden></div></div>
     </header>
     <main class="page" id="view"><div class="loading">Chargement des données…</div></main>
   </div>
 </div>
 <nav class="tabbar" aria-label="Navigation principale">
-  <a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Mon fil</a>
-  <a href="#monagenda" data-v="monagenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agenda</a>
-  <button type="button" data-act="pal"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher</button>
-  <a href="#nouveautes" data-v="nouveautes"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Nouveautés<i class="tbn" id="cNvM" hidden></i></a>
+  <a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Mon fil<i class="tbn" id="cNvM" hidden></i></a>
+  <a href="#an" data-v="an"><span class="imark an" aria-hidden="true">AN</span>Assemblée</a>
+  <a href="#senat" data-v="senat"><span class="imark sn" aria-hidden="true">S</span>Sénat</a>
+  <a href="#cour" data-v="cour"><span class="imark cc" aria-hidden="true">CC</span>Cour</a>
   <button type="button" data-act="more" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Plus</button>
 </nav>
 <div id="live" class="sr" role="status" aria-live="polite"></div>
@@ -648,7 +678,7 @@ async function vMonFil(){
   <details class="card disc" style="margin-top:18px" ${disc?"open":""} id="discBox"><summary class="hd"><h2>Dans mes thématiques · à découvrir</h2><span class="sub">${S.themes.size?`${S.themes.size} thématique${S.themes.size>1?"s":""}`:"toutes thématiques"}</span></summary><div class="bd" id="discBd"><div class="loading">…</div></div></details>`;
 }
 function fcardT(d){return `<a class="fcard" href="#texte-${esc(d.id)}"><span class="ftype">Texte · ${esc(d.ty)}</span><span class="tt clamp3">${esc(d.t)}</span><span class="meta">${chPill(d.ch)}<span class="pill ${d.sc}">${esc(d.st)}</span>${S.nv.byDs[d.id]?`<span class="newdot">nouveau</span>`:""}</span>${d.nx?`<span class="nx"><span>${kv(d.nx.k).s}</span>${countdown(d.nx.d)}</span>`:`<span class="nx"><span class="sub">Dernière étape ${d.ld?ds(d.ld):""}</span></span>`}</a>`}
-function fcardM(m){const nvM=S.nv.items.some(o=>o.mi===m.id&&o.ts>(S.nv.seen||""));return `<a class="fcard" href="#mission-${esc(m.id)}"><span class="ftype">${esc(m.ch==="SN"&&m.tl?m.tl:(CTLT[m.ty]||m.tl||"Mission"))}</span><span class="tt clamp3">${esc(m.t)}</span><span class="meta">${chPill(m.ch)}${mStPill(m)}${nvM?`<span class="newdot">nouveau</span>`:""}</span>${m.nx?`<span class="nx"><span>Prochaine réunion</span>${countdown(m.nx)}</span>`:`<span class="nx"><span class="sub">${m.na?`${m.na} audition${m.na>1?"s":""}`:"Aucune réunion annoncée"}</span></span>`}</a>`}
+function fcardM(m){const nvM=S.nv.items.some(o=>o.mi===m.id&&o.ts>(S.nv.seen||""));return `<a class="fcard" href="#mission-${esc(m.id)}"><span class="ftype">${esc(mLab(m))}</span><span class="tt clamp3">${esc(m.t)}</span><span class="meta">${chPill(m.ch)}${mStPill(m)}${nvM?`<span class="newdot">nouveau</span>`:""}</span>${m.nx?`<span class="nx"><span>Prochaine réunion</span>${countdown(m.nx)}</span>`:`<span class="nx"><span class="sub">${m.na?`${m.na} audition${m.na>1?"s":""}`:"Aucune réunion annoncée"}</span></span>`}</a>`}
 function fcardP(p){return `<a class="fcard" href="${p.sen?"#sen-":"#elu-"}${esc(p.id)}"><span class="ftype">${p.sen?"Sénateur ou sénatrice":"Député ou députée"}</span><span style="display:flex;gap:10px;align-items:center;min-width:0"><span class="av" style="--gc:${p.sen?"var(--sn)":(S.gcol||{})[p.g]||"#888"};width:34px;height:34px;font-size:12px">${ini(p.nom)}</span><span class="tt" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.nom)}</span></span><span class="meta">${p.sen?`<span class="pill sn">Sénat</span>`:`<span class="pill an">AN</span>`}<span>${esc(p.g||"")}</span></span></a>`}
 async function fillDisc(){
   const el=$("#discBd");if(!el)return;
@@ -685,7 +715,7 @@ function vDemarrage(){
      ${TX.map(d=>sug("#texte-"+esc(d.id),esc(d.t),`<span class="pill out">${esc(d.ty)}</span>${chPill(d.ch)}<span class="pill ${d.sc}">${esc(d.st)}</span>${thTags(d.th,1)}<span>${kv(d.nx.k).s} ${dshort(d.nx.d)}</span>`,fb("data-fol",d.id,S.fol.has(d.id)))).join("")||`<div class="empty">Aucun texte avec une échéance proche dans ces thématiques.</div>`}</div></section>
    <section class="card stepc"><div class="hd"><h2><span class="stepn">3</span>Des missions et enquêtes</h2><a href="#controle">Toutes →</a></div><div class="bd">
      <p class="sub" style="margin:8px 0 0">Auditions, comptes rendus et rapport des travaux de contrôle en cours.</p>
-     ${MI.map(m=>sug("#mission-"+esc(m.id),esc(m.t),`<span class="pill out">${esc(m.ch==="SN"&&m.tl?m.tl:(CTLT[m.ty]||m.tl||""))}</span>${chPill(m.ch)}${thTags(m.th,1)}${m.nx?`<span>prochaine réunion ${dshort(m.nx)}</span>`:""}`,fb("data-folm",m.id,S.folm.has(m.id)))).join("")||`<div class="${S.ctl?"empty":"loading"}">${S.ctl?"Aucune mission en cours dans ces thématiques.":"Chargement…"}</div>`}</div></section>
+     ${MI.map(m=>sug("#mission-"+esc(m.id),esc(m.t),`<span class="pill out">${esc(mLab(m))}</span>${chPill(m.ch)}${thTags(m.th,1)}${m.nx?`<span>prochaine réunion ${dshort(m.nx)}</span>`:""}`,fb("data-folm",m.id,S.folm.has(m.id)))).join("")||`<div class="${S.ctl?"empty":"loading"}">${S.ctl?"Aucune mission en cours dans ces thématiques.":"Chargement…"}</div>`}</div></section>
   </div>
   <p class="note" style="margin-top:16px">Vous pouvez aussi suivre des parlementaires depuis la page <a href="#elus" style="color:var(--acc)">Élus</a>, ou parcourir la <a href="#ensemble" style="color:var(--acc)">vue d'ensemble</a> de la semaine.</p>`;
 }
@@ -967,7 +997,7 @@ function rapRow(r){
   <div><div class="tt">${esc(r.t)}</div><div class="meta">${src}<span>${esc(r.ty||"")}${r.n?" n° "+esc(r.n):""}</span>${thTags(r.th)}${r.au?`<span>${esc(r.au.slice(0,90))}</span>`:""}</div>
   ${r.res?`<div class="sub" style="margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(r.res)}</div>`:""}</div><div></div></a>`;
 }
-const ctlHead=(cur,n)=>`<div class="ph"><div><div class="eyebrow">Contrôle et évaluation</div><h1>Contrôle</h1><p>Missions d'information, commissions d'enquête et rapports du Parlement, publications de la Cour des comptes (hors chambres régionales et territoriales).</p></div></div>
+const ctlHead=(cur,n)=>S.inst?"":`<div class="ph"><div><div class="eyebrow">Contrôle et évaluation</div><h1>Contrôle</h1><p>Missions d'information, commissions d'enquête et rapports du Parlement, publications de la Cour des comptes (hors chambres régionales et territoriales).</p></div></div>
   <nav class="tabs ptabs" aria-label="Contrôle">${[["controle","Missions et enquêtes"],["rapports","Rapports parlementaires"],["cour","Cour des comptes"]].map(([k,l])=>`<a href="#${k}" aria-current="${cur===k?"page":"false"}">${l}${n&&n[k]!=null?`<span class="n">${n[k]}</span>`:""}</a>`).join("")}</nav>`;
 async function vRapports(cc){
   let R;try{R=await getJ("rapports.json")}catch(e){return `<div class="empty">Impossible de charger les rapports.</div>`}
@@ -986,7 +1016,8 @@ async function vRapports(cc){
 }
 
 /* ---------- vue : missions et commissions d'enquête ---------- */
-const CTLT={CNPE:"Commission d'enquête",MISINFO:"Mission d'information",MISINFOCOM:"Mission commune",MISINFOPRE:"Mission de la Conférence des présidents",DELEG:"Délégation",OFFPAR:"Office parlementaire"};
+const mLab=m=>(m.ch==="SN"||/^AN-(ENQ|FL)-/.test(m.id))&&m.tl?m.tl:(CTLT[m.ty]||m.tl||"Mission");
+const CTLT={FLASH:"Mission flash",CNPE:"Commission d'enquête",MISINFO:"Mission d'information",MISINFOCOM:"Mission commune",MISINFOPRE:"Mission de la Conférence des présidents",DELEG:"Délégation",OFFPAR:"Office parlementaire"};
 async function ctlLoad(){if(S.ctl)return S.ctl;const j=await getJ("controle.json");S.ctl={items:j.items,by:{}};j.items.forEach(m=>S.ctl.by[m.id]=m);return S.ctl}
 const starM=(id,big)=>`<button class="${big?"btn":"star"}" data-folm="${esc(id)}" aria-pressed="${S.folm.has(id)}" title="Suivre ces travaux"${big?"":` aria-label="Suivre ces travaux"`}>${big?(S.folm.has(id)?"★ Suivie":"☆ Suivre"):"★"}</button>`;
 const mStPill=m=>`<span class="pill ${m.st==="En cours"?"acc":m.st==="Rapport publié"?"ok":"out"}">${esc(m.st)}</span>`;
@@ -994,7 +1025,7 @@ const mWho=m=>[(m.pres||[]).length?`Présidence : ${m.pres.map(p=>p.n).join(", "
 function mRow(m){
   const nv=S.nv.items.some(o=>o.mi===m.id&&o.ts>(S.nv.seen||""));
   return `<div class="row"><div>${starM(m.id)}</div><a href="#mission-${esc(m.id)}"><div class="tt">${esc(m.t)}</div>
-  <div class="meta">${nv?`<span class="newdot">nouveau</span>`:""}<span class="pill out">${esc(m.ch==="SN"&&m.tl?m.tl:(CTLT[m.ty]||m.tl))}</span>${chPill(m.ch)}${mStPill(m)}${m.par?`<span>${esc(m.par)}</span>`:""}${thTags(m.th)}</div>
+  <div class="meta">${nv?`<span class="newdot">nouveau</span>`:""}<span class="pill out">${esc(mLab(m))}</span>${chPill(m.ch)}${mStPill(m)}${m.par?`<span>${esc(m.par)}</span>`:""}${thTags(m.th)}</div>
   ${mWho(m)?`<div class="sub" style="margin-top:4px">${esc(mWho(m))}</div>`:""}</a>
   <div style="text-align:right">${m.nx?`${countdown(m.nx)}<div class="sub" style="margin-top:4px">${m.ch==="SN"?"Réunion":"Prochaine réunion"}</div>`:`<span class="sub">${m.la?ds(m.la):""}</span>`}<div class="sub" style="margin-top:2px">${m.na?`${m.na} audition${m.na>1?"s":""}`:""}${m.ncr?`${m.na?" · ":""}${m.ncr} CR`:""}</div></div></div>`;
 }
@@ -1009,8 +1040,9 @@ async function vControle(){
   if(st.fol)L=L.filter(m=>S.folm.has(m.id));
   if(st.q){const W=nrm(st.q).split(/\s+/).filter(Boolean);L=L.filter(m=>{const x=nrm(m.t+" "+(m.court||"")+" "+(m.par||"")+" "+mWho(m));return W.every(w=>x.includes(w))})}
   if(st.st==="fini")L=L.slice().sort((a,b)=>(b.la||"").localeCompare(a.la||""));
+  else if(st.st==="cours")L=L.slice().sort((a,b)=>(b.ty==="CNPE")-(a.ty==="CNPE"));
   const up=C.items.filter(m=>mT(m.th)&&mCh(m.ch)&&m.nx&&m.nx.slice(0,10)<=iso(new Date(TODAY().getTime()+7*864e5))).length;
-  return ctlHead("controle")+`<p class="sub" style="margin:-6px 0 14px;max-width:80ch">Assemblée et Sénat : composition, auditions, comptes rendus et rapport. Suivez une mission pour la retrouver dans Mon fil et être prévenu de ses réunions.</p>
+  return ctlHead("controle")+`<p class="sub" style="margin:${S.inst?"0":"-6px"} 0 14px;max-width:80ch">Commissions d'enquête, enquêtes des commissions permanentes, missions d'information et missions flash : auditions, comptes rendus et rapport. Suivez des travaux pour être prévenu de chaque audition et de chaque compte rendu.</p>
   <div class="agbar">${pmSeg("ctl",st.fol)}<div class="seg" role="group" aria-label="Statut">${[["cours","En cours"],["fini","Terminées"],["perm","Délégations et office"],["tout","Toutes"]].map(([k,l])=>`<button data-cst="${k}" aria-pressed="${st.st===k}">${l} <span class="sub">${cnt(k)}</span></button>`).join("")}</div>
 <span class="sub">${up} avec une réunion dans les 7 jours</span></div>
   <section class="card"><div class="filters"><input type="search" id="cq" placeholder="Intitulé, commission, président, rapporteur…" value="${esc(st.q)}"><button class="btn sm ftog" type="button" data-ftog>Filtrer${st.ty?" (1)":""}</button><select id="cty"><option value="">Tous les types</option>${types.map(t=>`<option value="${t}" ${st.ty===t?"selected":""}>${esc(CTLT[t]||t)}</option>`).join("")}</select><span class="sub" style="margin-left:auto">${L.length} résultat${L.length>1?"s":""}</span></div>
@@ -1025,30 +1057,39 @@ function mEvLine(e){
 }
 async function vMission(id){
   let C;try{C=await ctlLoad()}catch(e){return `<div class="empty">Impossible de charger les travaux de contrôle.</div>`}
-  const m=C.by[id];if(!m)return `<a class="sub" href="#controle">← Missions et enquêtes</a><div class="card empty" style="margin-top:12px">Ces travaux ne figurent pas dans la liste suivie (organe ancien ou hors du périmètre).</div>`;
-  const st=S.mf&&S.mf.id===id?S.mf:(S.mf={id,f:""});
+  const m=C.by[id];if(!m)return `<a class="sub" href="#an-enquetes">← Enquêtes et missions</a><div class="card empty" style="margin-top:12px">Ces travaux ne figurent pas dans la liste suivie (organe ancien ou hors du périmètre).</div>`;
+  const st=S.mf&&S.mf.id===id?S.mf:(S.mf={id,f:"",all:false});
+  const ik=m.ch==="SN"?"senat":"an";
   const ev=m.ev||[],fut=ev.filter(e=>!e.x&&e.k!=="cr"&&e.d.slice(0,10)>=S.core.aujourdhui);
   let past=ev.filter(e=>e.d.slice(0,10)<S.core.aujourdhui||e.k==="cr").slice().reverse();
   if(st.f==="aud")past=past.filter(e=>e.k==="audition");if(st.f==="cr")past=past.filter(e=>e.cr);
+  const PMAX=8,pastShow=st.all?past:past.slice(0,PMAX);
   const ppl=(L,lab)=>L&&L.length?`<span>${lab}${L.length>1&&!lab.endsWith("s")?"s":""} : ${L.map(p=>p.id?`<a href="#elu-${esc(p.id)}" style="text-decoration:underline">${esc(p.n)}</a>`:esc(p.n)).join(", ")}</span>`:"";
   const nvM=S.nv.items.filter(o=>o.mi===id);
-  return `<a class="sub" href="#controle">← Missions et enquêtes</a>
-  <section class="card hero"><div class="top1"><div class="meta"><span class="pill out">${esc(m.ch==="SN"&&m.tl?m.tl:(CTLT[m.ty]||m.tl))}</span>${chPill(m.ch)}${mStPill(m)}${thTags(m.th,3)}</div>
+  const lastCr=ev.filter(e=>e.cr).slice(-1)[0],nx=fut[0];
+  const enq5=id.startsWith("AN-ENQ-"),flash=id.startsWith("AN-FL-");
+  const brief=(nx||lastCr)?`<div class="grid g2 brief">
+    ${nx?`<a class="card bx fut" href="${m.ch==="AN"?"#an-agenda":"#mission-"+esc(id)}"><span class="lab">Prochaine ${nx.k==="audition"?"audition":"réunion"}</span><b>${cap(dshort(nx.d))}${hr(nx.d)?" · "+hr(nx.d):""} ${countdown(nx.d)}</b><span class="tt clamp3">${esc(nx.t)}</span>${fut.length>1?`<span class="sub">puis ${fut.length-1} autre${fut.length>2?"s":""} réunion${fut.length>2?"s":""} annoncée${fut.length>2?"s":""}</span>`:""}</a>`:`<div class="card bx"><span class="lab">Prochaine réunion</span><b>Aucune annoncée</b><span class="sub">${m.ch==="SN"?"Le Sénat ne publie pas l'agenda de ces travaux en open data.":"Vous serez prévenu dès qu'une audition sera programmée si vous suivez ces travaux."}</span></div>`}
+    ${lastCr?`<a class="card bx" href="${esc(lastCr.cr)}" target="_blank" rel="noopener"><span class="lab">Dernier compte rendu publié</span><b>${ds(lastCr.d)}</b><span class="tt clamp3">${esc(lastCr.t)}</span><span class="sub">Lire le compte rendu ↗</span></a>`:`<div class="card bx"><span class="lab">Comptes rendus</span><b>Aucun publié</b><span class="sub">L'Assemblée met en ligne les comptes rendus quelques jours après chaque réunion.</span></div>`}
+  </div>`:"";
+  const alertCta=m.st==="En cours"&&!(valide()&&(A.al||[]).some(x=>x.cible==="mission"&&x.cible_id===id))?`<section class="card cta"><div class="ic">${SVG_BELL}</div><div style="min-width:0"><b>Être prévenu à chaque nouvelle audition et à chaque compte rendu</b><p>${valide()?"Recevez un e-mail dès qu'une audition est programmée ou qu'un compte rendu est publié.":"Suivez ces travaux pour les retrouver dans Mon fil et dans votre agenda. Les alertes e-mail sont réservées aux comptes validés."}</p></div><div class="acts">${isFol("mission",id)?"":followBtn("mission",id)}${valide()?alertBtn("mission",id):A.user?"":`<a class="btn" href="#compte">Créer un compte</a>`}</div></section>`:"";
+  return `<a class="sub" href="#${ik}-enquetes">← Enquêtes et missions · ${m.ch==="SN"?"Sénat":"Assemblée nationale"}</a>
+  <section class="card hero"><div class="top1"><div class="meta"><span class="pill out">${esc(mLab(m))}</span>${chPill(m.ch)}${mStPill(m)}${thTags(m.th,3)}</div>
     <div class="acts">${followBtn("mission",id)}${moreMenu([m.ds&&dosById(m.ds)?`<a href="#texte-${esc(m.ds)}">Texte lié</a>`:"",m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Page officielle ${m.ch==="SN"?"du Sénat":"de l'Assemblée"} ↗</a>`:"",`<button type="button" data-copylink="#mission-${esc(id)}">Copier le lien de cette fiche</button>`])}</div></div>
   <h1>${esc(m.t)}</h1>
-  <div class="meta sepd">${m.par?`<span>${esc(m.par)}</span>`:""}${ppl(m.pres,"Présidence")}${ppl(m.rap,"Rapporteur")}${m.nm?`<span>${m.nm} membre${m.nm>1?"s":""}</span>`:""}${m.deb?`<span>${m.st==="Permanente"?"Depuis":id.startsWith("SN-p-")?"Début des travaux le":"Créée le"} ${ds(m.deb)}</span>`:""}${m.ech?`<span>Fin des travaux au plus tard le ${ds(m.ech)}</span>`:""}${m.echl?`<span>Échéance : ${esc(m.echl)}</span>`:""}${m.fin&&m.st!=="Permanente"?`<span>Terminée le ${ds(m.fin)}</span>`:""}</div></section>
+  <div class="meta sepd">${m.par?`<span>${esc(m.par)}</span>`:""}${ppl(m.pres,"Présidence")}${ppl(m.rap,"Rapporteur")}${m.nm?`<span>${m.nm} membre${m.nm>1?"s":""}</span>`:""}${m.deb?`<span>${m.st==="Permanente"?"Depuis":id.startsWith("SN-p-")||enq5||flash?"Début des travaux le":"Créée le"} ${ds(m.deb)}</span>`:""}${m.ech?`<span>Fin des travaux au plus tard le ${ds(m.ech)}</span>`:""}${m.echl?`<span>Échéance : ${esc(m.echl)}</span>`:""}${m.fin&&m.st!=="Permanente"?`<span>Terminée le ${ds(m.fin)}</span>`:""}</div></section>
+  ${brief}${alertCta}
+  ${(m.rp||[]).length?`<section class="card" style="margin-bottom:18px"><div class="hd"><h2>Rapport${m.rp.length>1?"s":""}</h2></div><div class="bd"><div class="rows">${m.rp.map(r=>`<a class="row" href="${esc(r.url)}" target="_blank" rel="noopener"><div class="when"><small>${r.d?MOISC[pd(r.d).getMonth()]:""}</small><b>${r.d?pd(r.d).getDate():"—"}</b><small>${r.d?pd(r.d).getFullYear():""}</small></div><div><div class="tt">${esc(r.t)}</div><div class="meta">${chPill(m.ch)}<span>Document officiel ↗</span></div></div><div></div></a>`).join("")}</div></div></section>`:""}
+  ${fut.length>1?`<section class="card" style="margin-bottom:18px"><div class="hd"><h2>Réunions annoncées</h2><span class="sub">${fut.length}</span></div><div class="bd" style="padding:18px 22px"><div class="tl">${fut.map(mEvLine).join("")}</div></div></section>`:""}
+  <section class="card"><div class="hd"><h2>${m.ch==="SN"?(ev.some(e=>e.k!=="cr")?"Travaux de la mission":"Comptes rendus"):"Réunions passées"} <span class="sub">${past.length}</span></h2>${m.ch==="SN"?"":`<div class="chips">${[["","Toutes"],["aud","Auditions"],["cr","Avec compte rendu"]].map(([k,l])=>`<button class="chip" data-mf="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}</div>`}</div>
+  <div class="bd" style="padding:18px 22px"><div class="tl">${pastShow.map(mEvLine).join("")||`<div class="empty">Aucune réunion pour ce filtre.</div>`}</div>${past.length>pastShow.length?`<button class="btn morebtn" data-act="mall">Afficher les ${past.length} réunions</button>`:""}</div></section>
   <div class="stats">
-    <div class="card stat"><span>Prochaine réunion</span><b style="font-size:22px">${m.nx?dshort(m.nx):"—"}</b><span>${m.nx?(hr(m.nx)||"")+" · "+countdown(m.nx):id.startsWith("SN-p-")?"aucune annoncée par le Sénat":m.ch==="SN"?"agenda non publié en open data":"aucune annoncée"}</span></div>
-    ${m.ch==="SN"&&!m.na?`<div class="card stat"><span>Auditions</span><b>—</b><span>détail dans les comptes rendus</span></div>`:`<div class="card stat"><span>Auditions</span><b>${m.na||0}</b><span>${ev.filter(e=>!e.x&&e.k!=="cr").length} réunions au total</span></div>`}
+    <div class="card stat"><span>Auditions</span><b>${m.ch==="SN"&&!m.na?"—":m.na||0}</b><span>${ev.filter(e=>!e.x&&e.k!=="cr").length} réunions au total</span></div>
     <div class="card stat"><span>Comptes rendus</span><b>${m.ncr||0}</b><span>publiés</span></div>
     <div class="card stat"><span>Rapport</span><b style="font-size:22px">${(m.rp||[]).length?"Publié":"—"}</b><span>${(m.rp||[]).length?ds(m.rp[m.rp.length-1].d):"pas encore déposé"}</span></div>
   </div>
-  ${(m.rp||[]).length?`<section class="card" style="margin-bottom:18px"><div class="hd"><h2>Rapport${m.rp.length>1?"s":""}</h2></div><div class="bd"><div class="rows">${m.rp.map(r=>`<a class="row" href="${esc(r.url)}" target="_blank" rel="noopener"><div class="when"><small>${r.d?MOISC[pd(r.d).getMonth()]:""}</small><b>${r.d?pd(r.d).getDate():"—"}</b><small>${r.d?pd(r.d).getFullYear():""}</small></div><div><div class="tt">${esc(r.t)}</div><div class="meta">${chPill(m.ch)}<span>Document officiel ↗</span></div></div><div></div></a>`).join("")}</div></div></section>`:""}
-  ${fut.length?`<section class="card" style="margin-bottom:18px"><div class="hd"><h2>Prochaines réunions</h2></div><div class="bd" style="padding:18px 22px"><div class="tl">${fut.map(mEvLine).join("")}</div></div></section>`:""}
-  <section class="card"><div class="hd"><h2>${m.ch==="SN"?(ev.some(e=>e.k!=="cr")?"Travaux de la mission":"Comptes rendus"):"Réunions passées"}</h2>${m.ch==="SN"?"":`<div class="chips">${[["","Toutes"],["aud","Auditions"],["cr","Avec compte rendu"]].map(([k,l])=>`<button class="chip" data-mf="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}</div>`}</div>
-  <div class="bd" style="padding:18px 22px"><div class="tl">${past.map(mEvLine).join("")||`<div class="empty">Aucune réunion pour ce filtre.</div>`}</div></div></section>
-  ${nvM.length?`<section class="card" style="margin-top:18px"><div class="hd"><h2>Nouveautés récentes</h2></div><div class="bd">${nvM.slice(0,20).map(o=>nvRow(o,S.nv.seen)).join("")}</div></section>`:""}
-  <p class="note">${m.ch==="SN"?(id.startsWith("SN-p-")?"Données lues sur le programme de contrôle et la page publique du Sénat ; l'agenda des prochaines auditions n'y est pas publié.":"Données lues sur la page publique du Sénat ; les comptes rendus sont regroupés par semaine."):"Réunions issues de l'agenda open data de l'Assemblée. Le compte rendu apparaît dès sa publication par l'Assemblée."}</p>`;
+  ${nvM.length?`<details class="card" style="margin-top:18px"><summary class="hd"><h2>Historique des nouveautés</h2><span class="sub">${nvM.length}</span></summary><div class="bd">${nvM.slice(0,20).map(o=>nvRow(o,S.nv.seen)).join("")}</div></details>`:""}
+  <p class="note">${enq5?`Enquête menée par ${esc(m.par||"une commission permanente")}, dotée pour six mois au plus des prérogatives d'une commission d'enquête (article 5 ter de l'ordonnance n° 58-1100 du 17 novembre 1958). Ces travaux n'ont pas d'organe propre dans l'open data : Legitrack les repère dans l'agenda de la commission. `:flash?"Mission flash d'une commission permanente, repérée dans l'agenda de la commission (pas d'organe propre dans l'open data). ":""}${m.ch==="SN"?(id.startsWith("SN-p-")?"Données lues sur le programme de contrôle et la page publique du Sénat ; l'agenda des prochaines auditions n'y est pas publié.":"Données lues sur la page publique du Sénat ; les comptes rendus sont regroupés par semaine."):"Réunions issues de l'agenda open data de l'Assemblée. Le lien vers le compte rendu apparaît dès sa mise en ligne par l'Assemblée."}</p>`;
 }
 function openSubMi(id){
   const m=S.ctl&&S.ctl.by[id];if(!m)return;const hasEv=(m.ev||[]).some(e=>e.k!=="cr"&&!e.x);
@@ -1159,7 +1200,7 @@ async function vSuivis(tab){
   let body="";
   if(tab==="textes")body=T.length?T.map(d=>{const f=txFeeds(d.id);return `<div class="srow"><div style="min-width:0"><a class="tt clamp2" href="#texte-${esc(d.id)}">${esc(d.t)}</a><div class="meta"><span class="pill out">${esc(d.ty)}</span>${chPill(d.ch)}<span class="pill ${d.sc}">${esc(d.st)}</span>${d.nx?`<span>${kv(d.nx.k).s}</span>${countdown(d.nx.d)}`:""}${S.nv.byDs[d.id]?`<span class="newdot">nouveau</span>`:""}</div></div>
     <div class="ctl">${alSegF("texte",d.id)}${f.ics?copyB(f.ics,"Agenda","Copier l'adresse de l'agenda de ce texte (Outlook)"):""}${f.rss?copyB(f.rss,"RSS","Copier l'adresse du flux RSS de ce texte"):""}${unfB("texte",d.id)}</div></div>`}).join(""):`<div class="empty">Aucun texte suivi. Suivez-en depuis la page <a href="#textes" style="color:var(--acc)">Textes</a> (☆) ou depuis une fiche (« Suivre »).</div>`;
-  else if(tab==="missions")body=M.length?M.map(m=>{const f=miFeeds(m);return `<div class="srow"><div style="min-width:0"><a class="tt clamp2" href="#mission-${esc(m.id)}">${esc(m.t)}</a><div class="meta"><span class="pill out">${esc(m.ch==="SN"&&m.tl?m.tl:(CTLT[m.ty]||m.tl||""))}</span>${chPill(m.ch)}${mStPill(m)}${m.nx?`<span>Prochaine réunion</span>${countdown(m.nx)}`:""}</div></div>
+  else if(tab==="missions")body=M.length?M.map(m=>{const f=miFeeds(m);return `<div class="srow"><div style="min-width:0"><a class="tt clamp2" href="#mission-${esc(m.id)}">${esc(m.t)}</a><div class="meta"><span class="pill out">${esc(mLab(m))}</span>${chPill(m.ch)}${mStPill(m)}${m.nx?`<span>Prochaine réunion</span>${countdown(m.nx)}`:""}</div></div>
     <div class="ctl">${alSegF("mission",m.id)}${f.ics?copyB(f.ics,"Agenda","Copier l'adresse de l'agenda de ces travaux (Outlook)"):""}${f.rss?copyB(f.rss,"RSS","Copier l'adresse du flux RSS de ces travaux"):""}${unfB("mission",m.id)}</div></div>`}).join(""):`<div class="empty">Aucune mission suivie. Suivez-en depuis <a href="#controle" style="color:var(--acc)">Contrôle</a>.</div>`;
   else if(tab==="themes"){const th=S.core.themes,on=[...S.themes];
     body=`<p class="sub" style="margin:12px 0">Vos thématiques filtrent tout le site (agenda, textes, questions, publications) et alimentent la partie « à découvrir » de Mon fil.</p><div class="thtog">${th.map(t=>`<button class="thcard" data-thtog="${t.id}" aria-pressed="${S.themes.has(t.id)}" style="--c:${TH_COL[t.id]}"><i></i>${esc(t.l)}</button>`).join("")}</div>
@@ -1384,19 +1425,116 @@ document.addEventListener("click",ev=>{
 });
 $("#impFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{openImport(JSON.parse(await f.text()),"Fichier "+f.name)}catch(er){toast("Fichier illisible")}});
 
+/* ---------- vues par institution : de l'essentiel au détail ---------- */
+const INST={an:{ch:"AN",nom:"Assemblée nationale",cls:"an",mark:"AN",elus:"Députés"},senat:{ch:"SN",nom:"Sénat",cls:"sn",mark:"S",elus:"Sénateurs"},cour:{ch:"CC",nom:"Cour des comptes",cls:"cc",mark:"CC"}};
+const ISUB={an:[["","L'essentiel"],["agenda","Agenda"],["textes","Textes"],["enquetes","Enquêtes et missions"],["questions","Questions"],["rapports","Rapports"],["elus","Députés"]],
+  senat:[["","L'essentiel"],["agenda","Agenda"],["textes","Textes"],["enquetes","Enquêtes et missions"],["questions","Questions"],["rapports","Rapports"],["elus","Sénateurs"]],
+  cour:[["","L'essentiel"],["publications","Toutes les publications"]]};
+const inCh=(c,ch)=>(c||"AN").includes(ch);
+function instHead(k,sub,eyebrow){const I=INST[k];
+  return `<header class="ihead ${I.cls}"><span class="imark lg ${I.cls}" aria-hidden="true">${I.mark}</span><div style="min-width:0"><div class="eyebrow">${eyebrow||(S.themes.size?`Filtré sur ${S.themes.size===1?"1 thématique":S.themes.size+" thématiques"} · <button class="linkbtn" data-act="themes">modifier</button>`:"Toutes thématiques")}</div><h1>${I.nom}</h1></div></header>
+  <nav class="tabs ptabs isub" aria-label="${I.nom}">${ISUB[k].map(([s_,l])=>`<a href="#${k}${s_?"-"+s_:""}" aria-current="${(sub||"")===s_?"page":"false"}">${l}</a>`).join("")}</nav>`}
+async function vInst(k,sub){
+  const I=INST[k];
+  if(k==="cour")return sub==="publications"?instHead(k,sub)+`<div class="insub">${await vRapports(true)}</div>`:await vCourHub();
+  if(!sub||!ISUB[k].some(x=>x[0]===sub))return await vInstHub(k);
+  let body;
+  if(sub==="agenda")body=vAgenda(null);
+  else if(sub==="textes")body=vTextes(false);
+  else if(sub==="enquetes")body=await vControle();
+  else if(sub==="questions")body=await vQuestions();
+  else if(sub==="rapports"){const st=S.rf||(S.rf={src:"",q:"",ty:"",lim:60});if(st.src!==I.ch){st.src=I.ch;st.ty=""}body=await vRapports(false)}
+  else if(sub==="elus"){const st=S.ef||(S.ef={ch:"AN",q:"",g:"",sort:"nom"});if(st.ch!==I.ch){st.ch=I.ch;st.g="";if(I.ch==="SN"&&!["nom","am","q"].includes(st.sort))st.sort="nom"}body=await vElus()}
+  return instHead(k,sub)+`<div class="insub">${body}</div>`;
+}
+function ctlRow(x){const m=x.m,day=pd(x.d);
+  return `<a class="row" href="#mission-${esc(m.id)}"><div class="when"><small>${JOURS[day.getDay()]}</small><b>${day.getDate()}</b><small>${MOISC[day.getMonth()]}</small></div>
+  <div><div class="tt clamp2">${esc(m.t)}</div><div class="meta"><span class="k" style="--kc:${kv(x.k).c}">${x.k==="audition"?"Audition":"Réunion"}</span>${hr(x.d)?`<span>${hr(x.d)}</span>`:""}<span class="pill out">${esc(mLab(m))}</span>${S.folm.has(m.id)?`<span class="pill acc">suivie</span>`:""}</div><div class="det clamp2">${esc(x.t)}</div></div>
+  <div>${countdown(x.d)}</div></a>`}
+function seanceGroups(E){const G=[],idx={};E.forEach(e=>{const k=e.d.slice(0,10)+"|"+(e.ds||e.t);if(idx[k])return;idx[k]=1;G.push(e)});return G}
+async function vInstHub(k){
+  const I=INST[k],ch=I.ch,t=S.core.aujourdhui,in7=iso(new Date(TODAY().getTime()+7*864e5));
+  let C=null;try{C=await ctlLoad()}catch(e){}
+  const ev=S.ev.filter(e=>mT(e.th)&&inCh(e.ch,ch)&&e.d.slice(0,10)>=t&&e.d.slice(0,10)<in7);
+  const G=dlGroups(ev.filter(e=>e.k.startsWith("dl_")));
+  const SE=seanceGroups(ev.filter(e=>e.k==="seance"));
+  const M=(C?C.items:[]).filter(m=>m.ch===ch&&mT(m.th)&&m.st!=="Permanente"),Mact=M.filter(m=>m.st==="En cours");
+  const CW=[];M.forEach(m=>(m.ev||[]).forEach(x=>{if(!x.x&&x.k!=="cr"&&x.d.slice(0,10)>=t&&x.d.slice(0,10)<in7)CW.push({...x,m})}));
+  const fol1=x=>x.m?(x.m.ty==="CNPE"||S.folm.has(x.m.id)?0:1):(x.ds&&S.fol.has(x.ds)?0:1);
+  const pick=(L,n,dd)=>L.map(x=>[fol1(x),dd(x),x]).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])).slice(0,n).sort((a,b)=>a[1].localeCompare(b[1])).map(x=>x[2]);
+  const when=d=>`<span class="cw"><span class="sub">${cap(dshort(d))}${hr(d)?" · "+hr(d):""}</span>${countdown(d)}</span>`;
+  const cl=(href,title,meta,d,on)=>`<a class="cline" href="${href}"><span class="ct"><span class="tt clamp2">${on?`<span class="pill acc">suivi</span> `:""}${esc(title)}</span>${meta?`<span class="cm">${meta}</span>`:""}</span>${when(d)}</a>`;
+  const Gd=G.map(g=>({...g,d:g.L[0].d}));
+  const blk=(lab,kc,n,more,body)=>`<div class="cblk"><h3><span class="k" style="--kc:${kc}">${lab}</span><span class="sub">${n}</span>${n>more?`<a href="#${k}-agenda" class="linkbtn">${n-more} de plus →</a>`:""}</h3>${body}</div>`;
+  const B1=Gd.length?blk("Délais d'amendements","var(--dl)",Gd.length,5,pick(Gd,5,x=>x.d).map(g=>{const d=dosById(g.ds);return cl(d?"#texte-"+g.ds:"#"+k+"-agenda",d?d.t:evTitle(g.L[0]),`<span class="dlps">${dlPills(g)}</span>`,g.d,g.ds&&S.fol.has(g.ds))}).join("")):"";
+  const CWm=[];{const by={};CW.slice().sort((a,b)=>a.d.localeCompare(b.d)).forEach(x=>{if(by[x.m.id]){by[x.m.id].n++;return}by[x.m.id]={...x,n:1};CWm.push(by[x.m.id])})}
+  const B2=CWm.length?blk("Enquêtes et missions : prochaines auditions","var(--au)",CWm.length,4,pick(CWm,4,x=>x.d).map(x=>cl("#mission-"+x.m.id,x.m.t,`<span class="clamp1">${x.n>1?`<b>${x.n} réunions</b> · `:""}${esc(x.t)}</span>`,x.d,S.folm.has(x.m.id))).join("")).replace(`href="#${k}-agenda" class="linkbtn"`,`href="#${k}-enquetes" class="linkbtn"`):"";
+  const B3=SE.length?blk("En séance publique","var(--se)",SE.length,4,pick(SE,4,x=>x.d).map(e=>cl(e.ds&&dosById(e.ds)?"#texte-"+e.ds:"#"+k+"-agenda",evTitle(e),"",e.d,e.ds&&S.fol.has(e.ds))).join("")):"";
+  const rank=m=>[m.ty==="CNPE"?0:1,S.folm.has(m.id)?0:1,m.nx?0:1,m.nx||"",-(+(m.la||"0").replace(/-/g,""))];
+  const cmp=(a,b)=>{const A=rank(a),B=rank(b);for(let i=0;i<A.length;i++){if(A[i]<B[i])return -1;if(A[i]>B[i])return 1}return 0};
+  const MS=Mact.slice().sort(cmp).slice(0,6);
+  const D=S.core.dossiers.filter(d=>mT(d.th)&&inCh(d.ch,ch)&&d.ac&&d.nx&&d.nx.d.slice(0,10)>=t).sort((a,b)=>(S.fol.has(b.id)-S.fol.has(a.id))||a.nx.d.localeCompare(b.nx.d)).slice(0,5);
+  const nD=S.core.dossiers.filter(d=>mT(d.th)&&inCh(d.ch,ch)&&d.ac).length;
+  const d0=TODAY(),m0=monday(d0);
+  return instHead(k,"",`${cap(JOURSL[d0.getDay()])} ${d0.getDate()} ${MOISL[d0.getMonth()]} · ${S.themes.size?`${S.themes.size===1?"1 thématique":S.themes.size+" thématiques"} · <button class="linkbtn" data-act="themes">modifier</button>`:"toutes thématiques"}`)+`
+  <div class="kpis ik">
+    <a class="card kpi ${G.length?"hot":""}" href="#${k}-agenda"><span>Délais d'amendements</span><b>${G.length}</b><span>texte${G.length>1?"s":""} dans les 7 jours</span></a>
+    <a class="card kpi" href="#${k}-agenda"><span>Séance publique</span><b>${SE.length}</b><span>discussion${SE.length>1?"s":""} prévue${SE.length>1?"s":""} sur 7 jours</span></a>
+    <a class="card kpi" href="#${k}-enquetes"><span>Auditions de contrôle</span><b>${CW.length}</b><span>${ch==="SN"?"annoncées (agenda partiel)":"dans les 7 jours"}</span></a>
+    <a class="card kpi" href="#${k}-enquetes"><span>Enquêtes et missions</span><b>${Mact.length}</b><span>en cours, dont ${Mact.filter(m=>m.ty==="CNPE").length} enquête${Mact.filter(m=>m.ty==="CNPE").length>1?"s":""}</span></a>
+  </div>
+  <section class="card"><div class="hd"><h2>À ne pas manquer dans les 7 jours</h2><a href="#${k}-agenda">Agenda complet →</a></div><div class="bd">${B1+B2+B3||`<div class="empty">Aucun délai, séance ou audition annoncé dans les 7 jours${S.themes.size?" pour vos thématiques":""}.</div>`}</div></section>
+  <section class="card" style="margin-top:18px"><div class="hd"><h2>Commissions d'enquête et missions en cours</h2><a href="#${k}-enquetes">Les ${Mact.length} →</a></div><div class="fgrid">${MS.map(fcardM).join("")||`<div class="empty">Aucuns travaux de contrôle en cours${S.themes.size?" dans vos thématiques":""}.</div>`}</div></section>
+  <section class="card" style="margin-top:18px"><div class="hd"><h2>Textes : prochaines échéances</h2><a href="#${k}-textes">Les ${nD.toLocaleString("fr-FR")} textes actifs →</a></div><div class="bd"><div class="rows">${D.map(dosRow).join("")||`<div class="empty">Aucune échéance annoncée.</div>`}</div></div></section>
+  <details class="card more2" id="instPub" data-pubch="${ch}" style="margin-top:18px"><summary class="hd"><h2>Derniers rapports publiés</h2><span class="sub">Afficher</span></summary><div class="bd"><div class="loading">…</div></div></details>
+  <p class="note">Plus de détail dans les onglets ci-dessus : agenda complet, tous les textes, toutes les enquêtes et missions, questions, rapports et ${I.elus.toLowerCase()}.</p>`;
+}
+async function fillInstPub(){
+  const el=$("#instPub");if(!el)return;const ch=el.dataset.pubch;
+  try{const R=(await getJ("rapports.json")).filter(r=>mT(r.th)&&r.src===ch).slice(0,6);
+    el.querySelector(".bd").innerHTML=`<div class="rows">${R.map(rapRow).join("")||`<div class="empty">Aucune publication pour ces filtres.</div>`}</div><div style="padding:10px 16px"><a class="linkbtn" href="#${ch==="SN"?"senat":"an"}-rapports">Tous les rapports →</a></div>`}catch(e){el.querySelector(".bd").innerHTML=`<div class="empty">Impossible de charger les rapports.</div>`}
+}
+async function vCourHub(){
+  let R;try{R=await getJ("rapports.json")}catch(e){return instHead("cour","")+`<div class="empty">Impossible de charger les publications.</div>`}
+  const t=S.core.aujourdhui,d7=iso(new Date(TODAY().getTime()-7*864e5)),d30=iso(new Date(TODAY().getTime()-30*864e5));
+  const L=R.filter(r=>r.src==="CC"&&mT(r.th)).sort((a,b)=>(b.d||"").localeCompare(a.d||""));
+  const w=L.filter(r=>r.d>=d7),mo=L.filter(r=>r.d>=d30);
+  const types={};L.forEach(r=>{if(r.ty)types[r.ty]=(types[r.ty]||0)+1});const TY=Object.entries(types).sort((a,b)=>b[1]-a[1]);
+  const big=r=>`<a class="card pubc" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="lab">${esc(r.ty||"Publication")} · ${ds(r.d)}</span><span class="tt clamp3">${esc(r.t)}</span>${r.res?`<span class="sub clamp3">${esc(r.res)}</span>`:""}<span class="meta">${thTags(r.th)}<span class="sub">Lire ↗</span></span></a>`;
+  return instHead("cour","")+`
+  <div class="kpis ik">
+    <div class="card kpi ${w.length?"hot":""}"><span>Cette semaine</span><b>${w.length}</b><span>publication${w.length>1?"s":""}</span></div>
+    <div class="card kpi"><span>30 derniers jours</span><b>${mo.length}</b><span>publication${mo.length>1?"s":""}</span></div>
+    <a class="card kpi" href="#cour-publications"><span>Depuis octobre 2024</span><b>${L.length.toLocaleString("fr-FR")}</b><span>toutes les publications →</span></a>
+  </div>
+  <section class="card"><div class="hd"><h2>Dernières publications</h2><a href="#cour-publications">Toutes →</a></div><div class="bd"><div class="pubg">${L.slice(0,4).map(big).join("")||`<div class="empty">Aucune publication${S.themes.size?" dans vos thématiques":""}.</div>`}</div></div></section>
+  ${TY.length>1?`<section class="card" style="margin-top:18px"><div class="hd"><h2>Par type de publication</h2></div><div class="bd" style="padding:14px 16px"><div class="chips">${TY.map(([ty,n])=>`<button class="chip" data-ccty="${esc(ty)}">${esc(ty)} <span class="sub">${n}</span></button>`).join("")}</div></div></section>`:""}
+  <details class="card more2" style="margin-top:18px"><summary class="hd"><h2>Le mois écoulé</h2><span class="sub">${mo.length}</span></summary><div class="bd"><div class="rows">${mo.slice(4,40).map(rapRow).join("")||`<div class="empty">Rien d'autre ce mois-ci.</div>`}</div></div></details>
+  <p class="note">Cour des comptes uniquement : les chambres régionales et territoriales des comptes ne sont pas suivies.</p>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ccty]");if(!b)return;const st=S.ccf||(S.ccf={q:"",ty:"",lim:60});st.ty=b.dataset.ccty;st.lim=60;location.hash="#cour-publications"});
+document.addEventListener("toggle",e=>{if(e.target.id==="instPub"&&e.target.open)fillInstPub()},true);
+
 /* ---------- routeur ---------- */
-const VIEWS={accueil:vMonFil,ensemble:vEnsemble,nouveautes:vNouveautes,textes:()=>vTextes(false),controle:vControle,flux:vFlux,questions:vQuestions,rapports:()=>vRapports(false),cour:()=>vRapports(true),elus:vElus,apropos:vApropos};
-const NAVOF={texte:"textes",mission:"controle",rapports:"controle",cour:"controle",elu:"elus",sen:"elus"};
+const VIEWS={accueil:vMonFil,ensemble:vEnsemble,nouveautes:vNouveautes,textes:()=>vTextes(false),controle:vControle,flux:vFlux,questions:vQuestions,rapports:()=>vRapports(false),elus:vElus,apropos:vApropos};
+const NAVOF={elu:"an",sen:"senat"};
 let rid=0;
 async function render(keepScroll){
   if(location.hash.startsWith("#partage=")){const raw=location.hash.slice(9);history.replaceState(null,"",location.pathname+location.search+"#accueil");try{openImport(b64d(raw),"Lien de partage")}catch(e){toast("Lien de partage illisible")}}
   if(!S.core)return;
   const h=decodeURIComponent(location.hash.slice(1))||"accueil";const my=++rid;
   let v=h,arg=null;
-  const m=h.match(/^(texte|elu|sen|agenda|monagenda|mission|suivis)-(.+)$/);if(m){v=m[1];arg=m[2]}
-  if(v==="agenda"||v==="monagenda")S.ag.onlyFol=v==="monagenda";
+  const mi=h.match(/^(an|senat|cour)(?:-(.+))?$/);
+  const m=mi?null:h.match(/^(texte|elu|sen|agenda|monagenda|mission|suivis)-(.+)$/);if(m){v=m[1];arg=m[2]}
+  if(mi){v=mi[1];arg=mi[2]||""}
+  // la chambre est fixée par l'onglet d'institution ; ailleurs, tout le Parlement
+  S.inst=mi?mi[1]:null;S.ch=mi&&mi[1]!=="cour"?INST[mi[1]].ch:"";
+  if(!mi&&S.rf&&v==="rapports")S.rf.src="";
+  if(v==="agenda"||v==="monagenda"||(mi&&arg==="agenda"))S.ag.onlyFol=v==="monagenda";
   if(v!=="accueil")S.inDemo=false;
-  const cur=NAVOF[v]||v;
+  let cur=NAVOF[v]||v;
+  if(v==="mission"&&S.ctl&&S.ctl.by[arg])cur=S.ctl.by[arg].ch==="SN"?"senat":"an";
+  if(v==="texte"){const d=dosById(arg);if(d)cur=(d.ch||"AN").startsWith("SN")?"senat":"an"}
   document.querySelectorAll("#nav a,.nav.tools a,.tabbar a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===cur?"page":"false"));
   closeMenus();
   const sy=window.scrollY;
@@ -1404,6 +1542,7 @@ async function render(keepScroll){
   try{
     if(v==="texte")html=await vTexte(arg);else if(v==="elu")html=await vElu(arg);else if(v==="sen")html=await vSen(arg);else if(v==="agenda"||v==="monagenda"){if(S.ag.onlyFol&&!S.ctl)await ctlLoad().catch(()=>{});html=vAgenda(arg)}
     else if(v==="mission"){if(!S.ctl)$("#view").innerHTML=`<div class="loading">Chargement…</div>`;html=await vMission(arg)}
+    else if(mi){if(!keepScroll)$("#view").innerHTML=`<div class="loading">Chargement…</div>`;html=await vInst(v,arg)}
     else if(v==="suivis"){if(!keepScroll)$("#view").innerHTML=`<div class="loading">Chargement…</div>`;html=await vSuivis(arg)}
     else{const f=VIEWS[v]||vMonFil;if((f===vControle&&!S.ctl)||f===vQuestions||v==="rapports"||v==="cour"||f===vElus||f===vFlux||(f===vNouveautes&&!S.nv.ok)||(f===vMonFil&&!keepScroll))$("#view").innerHTML=`<div class="loading">Chargement…</div>`;html=await f()}
   }catch(e){console.error(e);html=`<div class="empty">Erreur de chargement : ${esc(e.message)}</div>`}
@@ -1413,6 +1552,7 @@ async function render(keepScroll){
   if(v!=="nouveautes")S.nv.prev=null;
   if(v==="texte")renderTab();
   if(v==="ensemble")fillLastPub();
+  if(v==="mission"&&S.ctl&&S.ctl.by[arg]){const c=S.ctl.by[arg].ch==="SN"?"senat":"an";document.querySelectorAll("#nav a,.tabbar a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===c?"page":"false"))}
   if(v==="accueil")fillDisc();
   if(v==="suivis")checkAgPerso();
   bindInputs();
@@ -1424,7 +1564,7 @@ function counters(){
   const t=S.core.aujourdhui,in7=iso(new Date(TODAY().getTime()+7*864e5));
   const k=dlGroups(S.ev.filter(e=>e.k.startsWith("dl_")&&e.ds&&S.fol.has(e.ds)&&e.d.slice(0,10)>=t&&e.d.slice(0,10)<in7)).length;
   const c=$("#cMa");c.textContent=k||"";c.classList.toggle("dlb",k>0);c.title=k?`${k} délai${k>1?"s":""} d'amendements cette semaine sur vos textes`:"";
-  const fd=$("#fDot");if(fd)fd.hidden=!(S.ch||S.themes.size);
+  const fd=$("#fDot");if(fd)fd.hidden=!S.themes.size;
 }
 function bindInputs(){
   const deb=(fn)=>{let t;return e=>{clearTimeout(t);t=setTimeout(()=>fn(e),220)}};
@@ -1460,7 +1600,7 @@ document.addEventListener("click",ev=>{
   if(d.folm!==undefined){ev.preventDefault();const id=d.folm;S.folm.has(id)?S.folm.delete(id):S.folm.add(id);saveSet("mission");nvBadge();toast(S.folm.has(id)?"Mission suivie : elle apparaît dans Mon fil":"Mission retirée de vos suivis");render(true);return}
   if(d.cst){S.cf.st=d.cst;S.cf.ty="";S.cf.lim=80;render(true);return}
   if(d.cfol!==undefined){S.cf.fol=!S.cf.fol;render(true);return}
-  if(d.mf!==undefined&&S.mf){S.mf.f=d.mf;render(true);return}
+  if(d.mf!==undefined&&S.mf){S.mf.f=d.mf;S.mf.all=false;render(true);return}
   if(d.rsub!==undefined){const u=d.rsub;S.rssf.has(u)?S.rssf.delete(u):S.rssf.add(u);LS.set("veille.rss",[...S.rssf]);render(true);return}
   if(d.rtab){S.rs.tab=d.rtab;S.rs.feed=null;S.rs.q="";S.rs.lim=80;render(false);return}
   if(d.sf){S.sf.f=d.sf;render(true);return}
@@ -1485,6 +1625,7 @@ document.addEventListener("click",ev=>{
   if(d.act){const a=d.act;
     if(a==="themes")openThemes();if(a==="onbok"){LS.set("veille.onb",true);render(true)}
     if(a==="txmore"){S.tx.lim+=150;render(true)}if(a==="qmore"){S.qf.lim+=200;render(true)}if(a==="rmore"){S.rf.lim+=100;render(true)}if(a==="ccmore"){S.ccf.lim+=100;render(true)}
+    if(a==="mall"&&S.mf){S.mf.all=true;render(true);return}
     if(a==="pal")openPal();if(a==="more")openMore();if(a==="share")openSet();if(a==="team"&&S.team)openImport(S.team,"Profil d'équipe");
     if(a==="filok"){S.inDemo=false;LS.set("veille.onb",true);render(false)}if(a==="cmore"){S.cf.lim+=150;render(true)}if(a==="vmore"){S.vf.lim+=150;render(true)}if(a==="rsmore"){S.rs.lim+=150;render(true)}
     if(a==="rsssugg"){const R=S.cache["rss.json"];R.feeds.filter(f=>f.th.some(t=>S.themes.has(t))).forEach(f=>S.rssf.add(f.url));LS.set("veille.rss",[...S.rssf]);toast("Flux de vos thématiques ajoutés");render(true)}
@@ -1517,7 +1658,7 @@ const nrm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"
 function palDraw(){
   const raw=$("#palIn").value.trim(),q=nrm(raw),W=q.split(/\s+/).filter(Boolean);
   const hit=t=>{const x=nrm(t);return W.every(w=>x.includes(w))};
-  const pages=[["accueil","Mon fil"],["nouveautes","Nouveautés"],["monagenda","Mon agenda"],["suivis","Mes suivis"],["ensemble","Vue d'ensemble"],["agenda","Agenda parlementaire"],["textes","Textes"],["controle","Contrôle · missions et enquêtes"],["rapports","Contrôle · rapports parlementaires"],["cour","Contrôle · Cour des comptes"],["questions","Questions"],["elus","Élus"],["flux","Flux RSS officiels"],["compte","Mon compte et mes alertes"],["apropos","À propos et sources"]].filter(p=>!q||hit(p[1]));
+  const pages=[["accueil","Mon fil"],["nouveautes","Nouveautés"],["monagenda","Mon agenda"],["suivis","Mes suivis"],["an","Assemblée nationale"],["an-agenda","Assemblée · agenda"],["an-textes","Assemblée · textes"],["an-enquetes","Assemblée · enquêtes et missions"],["an-questions","Assemblée · questions"],["an-elus","Députés"],["senat","Sénat"],["senat-agenda","Sénat · agenda"],["senat-textes","Sénat · textes"],["senat-enquetes","Sénat · enquêtes et missions"],["senat-elus","Sénateurs"],["cour","Cour des comptes"],["cour-publications","Cour des comptes · publications"],["ensemble","Vue d'ensemble (tout le Parlement)"],["agenda","Agenda parlementaire (les deux chambres)"],["flux","Flux RSS officiels"],["compte","Mon compte et mes alertes"],["apropos","À propos et sources"]].filter(p=>!q||hit(p[1]));
   const long=q.length>1;
   const T=long?S.core.dossiers.filter(d=>hit(d.t+" "+(d.num||"")+" "+(d.au||[]).join(" "))).sort((a,b)=>b.ac-a.ac||(b.ld||"").localeCompare(a.ld||"")).slice(0,8):[];
   const M=long&&S.ctl?S.ctl.items.filter(m=>hit(m.t+" "+(m.court||"")+" "+mWho(m))).sort((a,b)=>(a.st==="En cours"?0:1)-(b.st==="En cours"?0:1)).slice(0,6):[];
@@ -1566,13 +1707,12 @@ function openMore(){
   closeMore();const I=(h,l,ic)=>`<a href="${h}">${ic||""}<span>${l}</span></a>`;const nav=[...document.querySelectorAll("#nav a")];const svg=h=>{const a=nav.find(x=>x.getAttribute("href")===h);return a?a.querySelector("svg").outerHTML:""};
   document.body.insertAdjacentHTML("beforeend",`<div class="sheetov" id="moreOv"></div><div class="sheet" id="more" role="dialog" aria-modal="true" aria-label="Toutes les pages"><div class="grab"></div>
    <div class="grp">Pour moi</div><div class="sgrid">${I("#accueil","Mon fil",svg("#accueil"))}${I("#nouveautes","Nouveautés",svg("#nouveautes"))}${I("#monagenda","Mon agenda",svg("#monagenda"))}${I("#suivis","Mes suivis",svg("#suivis"))}</div>
-   <div class="grp">Explorer</div><div class="sgrid">${I("#ensemble","Vue d'ensemble",svg("#ensemble"))}${I("#agenda","Agenda parlementaire",svg("#agenda"))}${I("#textes","Textes",svg("#textes"))}${I("#controle","Contrôle",svg("#controle"))}${I("#questions","Questions",svg("#questions"))}${I("#elus","Élus",svg("#elus"))}</div>
-   <div class="grp">Outils</div><div class="sgrid">${I("#flux","Flux RSS officiels")}${I("#compte","Compte et alertes")}<button class="it" data-act="share"><span>Partager ma sélection</span></button><button class="it" data-mode><span>${isDark()?"Thème clair":"Thème sombre"}</span></button>${I("#apropos","À propos et sources")}${I("#confidentialite","Données personnelles")}</div></div>`);
+   <div class="grp">Institutions</div><div class="sgrid">${I("#an","Assemblée nationale",'<span class="imark an">AN</span>')}${I("#senat","Sénat",'<span class="imark sn">S</span>')}${I("#cour","Cour des comptes",'<span class="imark cc">CC</span>')}</div>
+   <div class="grp">Outils</div><div class="sgrid"><button class="it" data-act="pal"><span>Rechercher</span></button>${I("#ensemble","Vue d'ensemble")}${I("#flux","Flux RSS officiels")}${I("#compte","Compte et alertes")}<button class="it" data-act="share"><span>Partager ma sélection</span></button><button class="it" data-mode><span>${isDark()?"Thème clair":"Thème sombre"}</span></button>${I("#apropos","À propos et sources")}${I("#confidentialite","Données personnelles")}</div></div>`);
   $("#moreOv").onclick=closeMore;$("#more").addEventListener("click",e=>{if(e.target.closest("a,button"))setTimeout(closeMore,0)});const f=$("#more a");f&&f.focus();
 }
 $("#openFilt").onclick=()=>{
-  setModal(`<div class="mhd"><div><div class="eyebrow">Filtres du site</div><h2>Chambre et thématiques</h2></div>${closeBtn}</div><div class="setb">
-   <section><h3>Chambre</h3><div class="seg" role="group" aria-label="Chambre">${[["","Tout"],["AN","Assemblée"],["SN","Sénat"]].map(([k,l])=>`<button data-ch="${k}" aria-pressed="${S.ch===k}">${l}</button>`).join("")}</div></section>
+  setModal(`<div class="mhd"><div><div class="eyebrow">Filtres du site</div><h2>Thématiques</h2></div>${closeBtn}</div><div class="setb">
    <section><h3>Thématiques</h3><p>${S.themes.size?[...S.themes].map(thLab).map(esc).join(" · "):"Toutes les thématiques"}</p><div class="acts"><button class="btn" data-act="themes" data-setclose>Choisir mes thématiques</button></div></section></div>`)};
 function vApropos(){
   const c=S.core.counts;

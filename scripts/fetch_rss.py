@@ -2,7 +2,7 @@
 """Flux RSS officiels (Assemblée nationale, Sénat, Cour des comptes) -> rss.json
 Usage : python3 fetch_rss.py <sortie/rss.json>
 """
-import json, re, sys, html, urllib.request, datetime as dt, email.utils
+import json, re, sys, html, urllib.error, urllib.request, datetime as dt, email.utils
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 PARIS = ZoneInfo("Europe/Paris")
@@ -58,15 +58,19 @@ def pdate(s):
     except Exception: return None
 def loc(tag): return tag.rsplit("}", 1)[-1]
 
-feeds, items, seen = [], [], {}
+feeds, items, seen, down = [], [], {}, {}
 now = dt.datetime.now(dt.timezone.utc)
 for i, (src, cat, nom, url, th) in enumerate(FEEDS):
     f = {"id": i, "src": src, "cat": cat, "nom": nom, "url": url, "th": th, "n": 0, "ok": False}
     feeds.append(f)
+    host = url.split("/")[2]
+    if down.get(host, 0) >= 2: continue  # hôte injoignable pendant cette exécution : pas d'attente inutile
     try:
-        with urllib.request.urlopen(urllib.request.Request(url), timeout=60) as r: raw = r.read()
+        with urllib.request.urlopen(urllib.request.Request(url), timeout=30) as r: raw = r.read()
         root = ET.fromstring(raw)
+        down[host] = 0
     except Exception as e:
+        if not isinstance(e, (urllib.error.HTTPError, ET.ParseError)): down[host] = down.get(host, 0) + 1
         print("échec", nom, e, file=sys.stderr); continue
     f["ok"] = True
     for it in root.iter():

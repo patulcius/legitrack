@@ -40,15 +40,31 @@ Les préférences (thématiques, textes, parlementaires et flux suivis) sont enr
 
 ## Organisation du site
 
-- **Pour moi** : *Mon fil* (accueil personnel, sans compte : délais d'amendements des textes suivis regroupés par
-  texte, semaine à venir, nouveautés sur les suivis, cartes des suivis, découvertes dans les thématiques choisies),
-  *Nouveautés*, *Mon agenda* et *Mes suivis* (onglets textes, missions, parlementaires, thématiques, avec alertes,
-  agendas et flux). Sans aucun suivi, Mon fil propose un démarrage en trois étapes.
-- **Explorer** : *Vue d'ensemble* (l'ancien accueil, tout le Parlement), agenda parlementaire, textes, *Contrôle*
-  (missions et enquêtes, rapports parlementaires, Cour des comptes), questions, élus.
+- **Pour moi** : *Mon fil* (accueil personnel, sans compte), *Nouveautés*, *Mon agenda* et *Mes suivis*.
+- **Institutions** : un onglet par institution, *Assemblée nationale*, *Sénat* et *Cour des comptes*, organisé en entonnoir.
+  La page « L'essentiel » montre d'abord quatre chiffres de la semaine, puis ce qu'il ne faut pas manquer dans les
+  7 jours (délais d'amendements, auditions des enquêtes et missions, séance publique ; ce que vous suivez et les
+  commissions d'enquête passent en premier), les enquêtes et missions en cours, les prochaines échéances des textes ;
+  les rapports sont repliés. Le détail est dans les sous-onglets : agenda, textes, enquêtes et missions, questions,
+  rapports, élus (Cour des comptes : toutes les publications).
+- **Outils** (bas du menu) : *Vue d'ensemble* (tout le Parlement), flux RSS officiels, à propos.
 - Un seul bouton **Suivre** sur chaque texte, mission ou parlementaire ; une fois suivi, il ouvre un panneau
-  (Mon fil, alerte e-mail, agenda Outlook, flux RSS). Les listes ont un interrupteur commun « Pour moi · Tout ».
-- Sur téléphone : barre de navigation en bas (Mon fil, Agenda, Rechercher, Nouveautés, Plus).
+  (Mon fil, alerte e-mail, agenda Outlook, flux RSS).
+- Sur téléphone : barre du bas Mon fil, Assemblée, Sénat, Cour, Plus.
+
+## Enquêtes et missions : couverture
+
+- Commissions d'enquête, missions d'information, délégations et office de l'Assemblée : organes de l'open data (AMO).
+- **Enquêtes des commissions permanentes** dotées des prérogatives d'une commission d'enquête (article 5 ter de
+  l'ordonnance n° 58-1100, par exemple la commission des lois et les manifestations du 17 octobre 2026) et
+  **missions flash** : elles n'ont pas d'organe propre dans l'open data. `scripts/an_enquetes.py` les repère dans
+  l'agenda des commissions et regroupe leurs réunions.
+- **Comptes rendus** : l'agenda open data donne la référence du compte rendu avant sa mise en ligne ; le lien n'est
+  affiché (et l'alerte « compte rendu publié » envoyée) qu'une fois la page réellement en ligne. Le résultat des
+  vérifications est gardé dans `data/an_comptes_rendus.json`.
+- Sénat : commissions d'enquête, missions communes et programme de contrôle (pages publiques). Le site du Sénat refuse
+  parfois les connexions des serveurs de GitHub : la collecte garde alors les dernières pages téléchargées au lieu
+  de vider la liste, et n'attend plus inutilement.
 
 ## Nouveautés, alertes et partage
 
